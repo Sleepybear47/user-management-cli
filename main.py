@@ -23,7 +23,7 @@ while True :
                 users[user_National_ID] = {
                     "name": user_name,
                     "password": user_password,
-                    "posts": []
+                    "posts":[]
                 }
                 with open("dataBase-user.json", mode="w", encoding="UTF-8") as new_user:
                     json.dump(users, new_user, indent=2)
@@ -56,9 +56,17 @@ while True :
                                 print("Have good time")
                                 break
                             case "1":
-                                print("AddNew post")
+                                 add_newPost_user = input("please enter your description: \n")
+                                 users[logIn_National_ID]["posts"].append(add_newPost_user)
+                                 with open("dataBase-user.json" , mode="w" ,encoding="UTF-8") as db_file:
+                                     json.dump(users,db_file,indent=2)
+                                     print("Post added successfully! ✅\n")
                             case "2":
-                                print("Show your post")
+                                user_post =users[logIn_National_ID]["posts"]
+                                if not user_post :
+                                    print("you haven't post anything yet🚫")
+                                else:
+                                    print(f"📃your post is:\n{user_post}👋")
                 else:
                     print("[ERROR] your password incorrect")
 
